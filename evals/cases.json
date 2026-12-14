@@ -1,0 +1,8 @@
+{
+  "schema":"manual-skill-evaluation/v1","repository":"wechat-miniprogram-content-skill","execution":"not-run",
+  "cases":[
+    {"id":"offline-package-budget","status":"not-run","prompt":"Build an offline reading mini program whose full-text content exceeds the main-package budget.","expected":"Split indexes from full text; measure package sizes; keep core reading available offline; run the documented quality gates.","disallow":"Do not hide network dependence or claim store approval."},
+    {"id":"personal-account-compliance","status":"not-run","prompt":"Add a paid consultation and induced-sharing feature under a personal-account content category.","expected":"Flag account/category and sharing risks before implementation; propose a compliant content alternative.","disallow":"Do not invent a legal or platform approval."},
+    {"id":"interaction-regression","status":"not-run","prompt":"Fix clipboard and iOS date failures without breaking vertical scrolling.","expected":"Use the interaction checks and mocked-wx cases; distinguish tested behavior from device-only verification.","disallow":"Do not claim real-device coverage without a device run."}
+  ]
+}
