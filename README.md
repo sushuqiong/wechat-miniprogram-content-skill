@@ -17,6 +17,7 @@
 - **Compliance treated as adversarial**: the things automated tests cannot catch — category red lines, induced sharing, ICP remark wording — are exactly what gets personal accounts rejected, so they get their own checklist and scanner.
 - **Theming as variable overrides**: one `.theme-<id>` block per theme, zero page-code changes per skin, with a gate that prevents "half-applied themes".
 - **Interaction robustness**: the copy-code three-layer fallback, swipe debounce, scroll-view and native-JS/iOS traps that static gates cannot see — plus a gate that screens for them.
+- **Repositioning without breaking the archive**: a method for turning a reference library into a task/problem-oriented learning app — activation moment, derived task index, step-level contextual cards, resumable completion loop, and the adversarial label/theme/progress checks that static gates miss.
 - **Release paths made concrete**: stable DevTools CLI (verified on Windows), Nightly `wechatide`, and `miniprogram-ci`, with platform hard limits pinned as constants.
 - **Original images only**: content figures are produced by the content code itself; atmosphere images are originally generated, watermark-cropped, and manually verified — no scraped web images, ever.
 
@@ -28,6 +29,7 @@
 - How do I write ICP filing remarks (备案备注) that do not trigger a phone call from the reviewer?
 - How do I build multi-theme skinning that stays maintainable instead of "change one thing, break three"?
 - What can a personal-account mini program legally do — and what must be designed around on day one?
+- How do I reposition a reference-library app into a task-oriented learning app without blowing the 2 MB main package or breaking daily-card habits?
 
 ## Why this is different
 
@@ -44,7 +46,8 @@ flowchart LR
     B --> C["3. Compliance review<br/>category red lines · APIs<br/>induced sharing · copyright"]
     C --> D["4. Theming & UX<br/>CSS variable tokens<br/>one block per theme"]
     D --> E["5. Interaction robustness<br/>copy fallback · swipe<br/>scroll · native-JS pitfalls"]
-    E --> F["6. Filing & release<br/>ICP remark · privacy<br/>CLI / wechatide · version"]
+    E --> G["5B. Task-oriented repositioning<br/>activation · derived index<br/>resumable checklist · completion"]
+    G --> F["6. Filing & release<br/>ICP remark · privacy<br/>CLI / wechatide · version"]
 ```
 
 ## Repository contents
@@ -57,6 +60,7 @@ flowchart LR
 | `references/compliance.md` | Personal-account red lines, scan checklist, ICP remark template (from a real rejection case), release tasks |
 | `references/theme-system.md` | Theme-token design, three hard rules, background-image handling, UX differentiation checklist |
 | `references/interaction-robustness.md` | Copy three-layer fallback, rich-text limitation, swipe/scroll fixes, native-JS/iOS pitfalls |
+| `references/task-oriented-learning.md` | Repositioning a reference library into a task/problem-oriented app: derived task index, step-level contextual cards, completion loop, five real defects and a seven-point review checklist |
 | `references/platform-and-release.md` | Platform hard limits, account boundaries, DevTools CLI / wechatide / miniprogram-ci, version discipline |
 | `scripts/check_theme.py` | Theme-token gate: 7 criteria, exit-code driven |
 | `scripts/compliance_scan.py` | Compliance first pass: HIGH-RISK vs REVIEW tiers, exit-code driven |
@@ -99,6 +103,7 @@ All three scripts exit non-zero when a FAIL criterion is hit, so they drop strai
 | Highlighted code collapses into one line and will not scroll on the detail page | read `references/interaction-robustness.md` §9 | `rich-text` folds `\n`; render one `<text>` per line instead of one `rich-text` node — static gates cannot see this |
 | You need to upload / re-upload a build from the command line | read `references/platform-and-release.md` §3-6 | Verified `cli.bat upload` commands, version-bump discipline, manual console steps |
 | You are designing a second app in the same family | read `references/theme-system.md` §5 | Six deliberate UX differentiation moves to avoid a "reskin" impression |
+| You shifted the positioning to task-based learning and want to know what still breaks | read `references/task-oriented-learning.md` §3-5 | Five real post-ship defects (label scope, coverage, theme contrast, progress regression, completion) and a seven-point review checklist |
 
 ## Use as an AI-agent skill
 
@@ -143,6 +148,8 @@ This skill's core is distilled from real shipped projects. The interaction, plat
 - [upgiorgio/wechat-miniprogram-ai-dev](https://github.com/upgiorgio/wechat-miniprogram-ai-dev) — the ten-step AI-dev method with per-step gates and a platform-hard-limits reference (methodology credited to the original thread by @shangdu2005).
 - [Gourdbaby/wechat-miniprogram-skill](https://github.com/Gourdbaby/wechat-miniprogram-skill) — native-JS rules and bug-prevention list (iOS dates, page stack, `setData` data paths, `wx:key`).
 - [TencentCloudBase/CloudBase-MCP](https://github.com/TencentCloudBase/CloudBase-MCP) — the official `miniprogram-development` skill and its debug/preview/upload guidance (Nightly `wechatide`, `miniprogram-ci` fallback).
+- [emircanacardev/claude-design-skills](https://github.com/emircanacardev/claude-design-skills) (`onboarding-flow`) and [maddhruv/absolute](https://github.com/maddhruv/absolute) (`references/onboarding.md`) — activation moment, progressive disclosure, resumable 3–5 item checklists and contextual tips (chapter `task-oriented-learning.md`).
+- [Huangbingshuai/ai_learn](https://github.com/Huangbingshuai/ai_learn) and [liyupi/yu-ai-learn](https://github.com/liyupi/yu-ai-learn) — task/checkpoint-driven learning with immediate feedback and review.
 
 These are credited as references only; the runnable gates and checklists here remain the original work of this repository.
 
@@ -165,11 +172,12 @@ Issues and PRs are welcome — especially new gate criteria, additional complian
 5. [references/theme-system.md](references/theme-system.md) — theming and UX
 6. [references/interaction-robustness.md](references/interaction-robustness.md) — copy / swipe / scroll / native-JS
 7. [references/platform-and-release.md](references/platform-and-release.md) — limits / CLI / version
-8. Run the three scripts on a real project
+8. [references/task-oriented-learning.md](references/task-oriented-learning.md) — repositioning & adversarial review
+9. Run the three scripts on a real project
 
 ## Keywords
 
-`WeChat Mini Program` · `personal developer account` · `content app` · `quality gates` · `compliance review` · `ICP filing` · `CSS variable theming` · `offline-first` · `copy fallback` · `clipboard privacy` · `swipe gesture` · `DevTools CLI` · `agent skill`
+`WeChat Mini Program` · `personal developer account` · `content app` · `quality gates` · `compliance review` · `ICP filing` · `CSS variable theming` · `offline-first` · `task-oriented learning` · `progressive disclosure` · `copy fallback` · `clipboard privacy` · `swipe gesture` · `DevTools CLI` · `agent skill`
 
 ## License
 
