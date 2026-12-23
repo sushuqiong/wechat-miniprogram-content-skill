@@ -1,3 +1,13 @@
+<div align="center">
+
+**Skill Atelier · 13 public Agent Skills**
+
+[中英文首发 / Bilingual Launch](https://sushuqiong.github.io/agent-skills-showcase/launch-2026-12.html) · [完整作品集 / Explore the Collection](https://sushuqiong.github.io/agent-skills-showcase/)
+
+</div>
+
+---
+
 # WeChat Mini Program Content Skill
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
