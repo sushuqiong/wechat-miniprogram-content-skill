@@ -16,7 +16,7 @@
 
 **A field playbook and toolchain for shipping content-focused WeChat Mini Programs under a personal (individual) developer account.**
 
-`wechat-miniprogram-content-skill` is a reusable AI-agent skill plus three standalone gate scripts, distilled from a real shipped project: a 365-card bioinformatics code-card mini program with 10 categories, a daily-card feature, two subpackages, 9 themes, and 16 automated quality gates. It covers the full journey — content pipeline, quality gates, adversarial compliance review, CSS-variable theming, interaction robustness, platform hard limits, and ICP filing + release.
+`wechat-miniprogram-content-skill` is a reusable AI-agent skill plus three standalone gate scripts, distilled from a real shipped project: a 365-card bioinformatics code-card mini program with 10 categories, a daily-card feature, two subpackages, 9 themes, and 16 automated quality gates. It covers the full journey — content pipeline, quality gates, adversarial compliance review, CSS-variable theming, interaction robustness, task-oriented repositioning, content rigor and the visual system, offline retention loops, deriving a sibling app, platform hard limits, and ICP filing + release.
 
 ![Six-stage workflow](assets/workflow.svg)
 
@@ -28,7 +28,10 @@
 - **Theming as variable overrides**: one `.theme-<id>` block per theme, zero page-code changes per skin, with a gate that prevents "half-applied themes".
 - **Interaction robustness**: the copy-code three-layer fallback, swipe debounce, scroll-view and native-JS/iOS traps that static gates cannot see — plus a gate that screens for them.
 - **Repositioning without breaking the archive**: a method for turning a reference library into a task/problem-oriented learning app — activation moment, derived task index, step-level contextual cards, resumable completion loop, and the adversarial label/theme/progress checks that static gates miss.
-- **Release paths made concrete**: stable DevTools CLI (verified on Windows), Nightly `wechatide`, and `miniprogram-ci`, with platform hard limits pinned as constants.
+- **Content rigor as tokens and evidence**: one type scale with coupled JS line metrics, dependency/seed fixes, executable-output provenance, an explicit simple-to-complex ladder, restrained motion, and a directory/list dual view — plus six real defects found by adversarial review.
+- **Retention as an engineering problem**: diagnose the Hook loop, then derive a question bank, forgiving streak and onboarding from real content inside a subpackage when the main package has only kilobytes left.
+- **Sibling-app derivation**: reuse the architecture, execute all 365 cards, generate figures from the card's own code, trial two image tiers, adapt the gates, and do not upload until the new AppID is set.
+- **Release paths made concrete**: stable DevTools CLI (verified on Windows), Nightly `wechatide`, and `miniprogram-ci`, with platform hard limits pinned as constants and upload-environment failure modes documented.
 - **Original images only**: content figures are produced by the content code itself; atmosphere images are originally generated, watermark-cropped, and manually verified — no scraped web images, ever.
 
 ## What it helps you answer
@@ -40,13 +43,16 @@
 - How do I build multi-theme skinning that stays maintainable instead of "change one thing, break three"?
 - What can a personal-account mini program legally do — and what must be designed around on day one?
 - How do I reposition a reference-library app into a task-oriented learning app without blowing the 2 MB main package or breaking daily-card habits?
+- Why does a content-rich app still feel unattractive, and which retention features can I add without a server?
+- How do I fix "fonts are too small", "demonstrations are not rigorous" and "Next does nothing" without breaking the gates?
+- How do I derive a third app for a new language/topic from two shipped siblings, and what blocks the upload?
 
 ## Why this is different
 
 - It is **distilled from a shipped project**, not written in the abstract — every rule exists because something actually broke or got rejected.
 - It treats **compliance as a first-class engineering stage**, with a scanner and a checklist, instead of a pre-release afterthought.
 - It encodes **originality-safe asset pipelines**: no scraped images, no copied icon packs, watermark-cropped generated art.
-- It ships **runnable gates**, not just prose: two Python scripts you can wire into CI today.
+- It ships **runnable gates**, not just prose: three dependency-free Python scripts you can wire into CI today.
 
 ## Workflow
 
@@ -57,21 +63,27 @@ flowchart LR
     C --> D["4. Theming & UX<br/>CSS variable tokens<br/>one block per theme"]
     D --> E["5. Interaction robustness<br/>copy fallback · swipe<br/>scroll · native-JS pitfalls"]
     E --> G["5B. Task-oriented repositioning<br/>activation · derived index<br/>resumable checklist · completion"]
-    G --> F["6. Filing & release<br/>ICP remark · privacy<br/>CLI / wechatide · version"]
+    G --> H["5C. Content rigor & visual system<br/>type scale · real evidence<br/>ladder · motion · dual view"]
+    H --> I["5D. Retention loop<br/>derived quiz · streak · onboard<br/>subpackage-first budget"]
+    I --> F["6. Filing & release<br/>ICP remark · privacy<br/>CLI / wechatide · version"]
+    F --> J["7. Sibling derivation<br/>365 real runs · code-generated figures<br/>image tiers · AppID gate"]
 ```
 
 ## Repository contents
 
 | Path | Purpose |
 | --- | --- |
-| `SKILL.md` | Main agent skill: six-stage workflow, core judgments, script usage, pitfall index |
+| `SKILL.md` | Main agent skill: staged workflow with on-demand extensions, core judgments, script usage, 25-item pitfall index |
 | `references/methodology.md` | Content pipeline: topic matrix, two-layer data, subpackages, illustration pipeline, template distribution |
 | `references/quality-gates.md` | The seven-gate system with per-gate criteria + a real-world pitfall list |
 | `references/compliance.md` | Personal-account red lines, scan checklist, ICP remark template (from a real rejection case), release tasks |
 | `references/theme-system.md` | Theme-token design, three hard rules, background-image handling, UX differentiation checklist |
 | `references/interaction-robustness.md` | Copy three-layer fallback, rich-text limitation, swipe/scroll fixes, native-JS/iOS pitfalls |
 | `references/task-oriented-learning.md` | Repositioning a reference library into a task/problem-oriented app: derived task index, step-level contextual cards, completion loop, five real defects and a seven-point review checklist |
-| `references/platform-and-release.md` | Platform hard limits, account boundaries, DevTools CLI / wechatide / miniprogram-ci, version discipline |
+| `references/content-rigor-and-visual-system.md` | Type-scale tokens, code/evidence honesty, explicit difficulty ladder, restrained motion, dual-view library, the "Next does nothing" root cause, six real defects, review checklist |
+| `references/engagement-and-retention.md` | Hook-loop diagnosis, derived question bank, quiz/streak/onboard design, subpackage-first budget, four real defects, what was deliberately not built |
+| `references/deriving-a-sibling-app.md` | Reusing architecture for a new language/topic: 365 real code runs, code-generated figures and manifest, image-tier size trial, gate adaptation, AppID blocker, release-day checklist |
+| `references/platform-and-release.md` | Platform hard limits, account boundaries, DevTools CLI / wechatide / miniprogram-ci, version discipline, upload-environment hardening |
 | `scripts/check_theme.py` | Theme-token gate: 7 criteria, exit-code driven |
 | `scripts/compliance_scan.py` | Compliance first pass: HIGH-RISK vs REVIEW tiers, exit-code driven |
 | `scripts/check_interaction.py` | Interaction gate: 4 FAIL criteria + 3 REVIEW items, exit-code driven |
@@ -114,6 +126,10 @@ All three scripts exit non-zero when a FAIL criterion is hit, so they drop strai
 | You need to upload / re-upload a build from the command line | read `references/platform-and-release.md` §3-6 | Verified `cli.bat upload` commands, version-bump discipline, manual console steps |
 | You are designing a second app in the same family | read `references/theme-system.md` §5 | Six deliberate UX differentiation moves to avoid a "reskin" impression |
 | You shifted the positioning to task-based learning and want to know what still breaks | read `references/task-oriented-learning.md` §3-5 | Five real post-ship defects (label scope, coverage, theme contrast, progress regression, completion) and a seven-point review checklist |
+| The app is content-rich but users do not come back | read `references/engagement-and-retention.md` §1-5 | Hook-loop diagnosis, a derived question bank with real distractors, and a subpackage-first design that fits kilobytes of headroom |
+| "Next" changes nothing, fonts are small, or code output looks invented | read `references/content-rigor-and-visual-system.md` §1-2, §6 | Scope-check dynamic fields against their display state; one type scale with coupled JS metrics; evidence labelled by provenance |
+| You are building a third app in the same family | read `references/deriving-a-sibling-app.md` | 365 real runs, code-generated figures, image-tier trial, gate adaptation, and the AppID check that prevents overwriting the source app |
+| Upload hangs at `- Upload` or reports `preloadRule ... exceed max limit 2MB` | read `references/platform-and-release.md` §7 | Sum main + preloaded subpackages, kill leftover IDE processes, restore `.ide-status`, clear port 27006 |
 
 ## Use as an AI-agent skill
 
@@ -183,11 +199,14 @@ Issues and PRs are welcome — especially new gate criteria, additional complian
 6. [references/interaction-robustness.md](references/interaction-robustness.md) — copy / swipe / scroll / native-JS
 7. [references/platform-and-release.md](references/platform-and-release.md) — limits / CLI / version
 8. [references/task-oriented-learning.md](references/task-oriented-learning.md) — repositioning & adversarial review
-9. Run the three scripts on a real project
+9. [references/content-rigor-and-visual-system.md](references/content-rigor-and-visual-system.md) — quality signals & the visual system
+10. [references/engagement-and-retention.md](references/engagement-and-retention.md) — closing the loop offline
+11. [references/deriving-a-sibling-app.md](references/deriving-a-sibling-app.md) — the next app in the family
+12. Run the three scripts on a real project
 
 ## Keywords
 
-`WeChat Mini Program` · `personal developer account` · `content app` · `quality gates` · `compliance review` · `ICP filing` · `CSS variable theming` · `offline-first` · `task-oriented learning` · `progressive disclosure` · `copy fallback` · `clipboard privacy` · `swipe gesture` · `DevTools CLI` · `agent skill`
+`WeChat Mini Program` · `personal developer account` · `content app` · `quality gates` · `compliance review` · `ICP filing` · `CSS variable theming` · `offline-first` · `task-oriented learning` · `progressive disclosure` · `copy fallback` · `clipboard privacy` · `swipe gesture` · `type scale` · `executable evidence` · `dual-view library` · `retention loop` · `restrained gamification` · `derived question bank` · `sibling app derivation` · `code-generated figures` · `DevTools CLI` · `agent skill`
 
 ## License
 
